@@ -1,0 +1,31 @@
+
+#Playlist.py
+
+def add_song(song_name, playlist):
+    playlist.append(song_name)
+    return playlist
+def remove_song(song_name, playlist):
+    if song_name in playlist:
+        playlist.remove(song_name)
+    return playlist
+def display_playlist(playlist):
+    print("Playlist:")
+    for i, song in enumerate(playlist, start=1):
+        print(i, ".", song)
+
+
+#main.py
+from playlist import add_song, remove_song, display_playlist
+
+playlist = []
+add_song("Kesariya", playlist)
+add_song("Shape of You", playlist)
+add_song("Believer", playlist)
+print("After adding songs:")
+display_playlist(playlist)
+remove_song("Shape of You", playlist)
+print("\nAfter removing Shape of You:")
+display_playlist(playlist)
+
+
+
